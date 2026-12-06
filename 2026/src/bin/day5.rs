@@ -54,6 +54,13 @@ fn apply_buttons(buttons: &[Button]) -> usize {
         .fold(0, |number, button| button.apply(number))
 }
 
+fn apply_buttons2(buttons: &[Button]) -> usize {
+    buttons.iter().fold(0, |number, button| {
+        let result = button.apply(number);
+        if result > 9999 { number } else { result }
+    })
+}
+
 fn reachable_numbers(input: &str) -> impl Iterator<Item = usize> {
     let (rest, buttons) = parse_buttons(input).unwrap();
     assert_eq!("", rest);
@@ -66,12 +73,28 @@ fn reachable_numbers(input: &str) -> impl Iterator<Item = usize> {
         .dedup()
 }
 
+fn reachable_numbers2(input: &str) -> impl Iterator<Item = usize> {
+    let (rest, buttons) = parse_buttons(input).unwrap();
+    assert_eq!("", rest);
+
+    let length = buttons.len();
+    repeat_n(buttons, length)
+        .multi_cartesian_product()
+        .map(|buttons| apply_buttons2(&buttons))
+        .sorted()
+        .dedup()
+}
+
 fn main() {
-    let input = include_str!("../../input/day5").trim_end();
+    // let input = include_str!("../../input/day5").trim_end();
+    let input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
 
-    let sum: usize = reachable_numbers(input).sum();
+    // let sum: usize = reachable_numbers(input).sum();
 
-    println!("Part 1: {sum}")
+    // println!("Part 1: {sum}");
+
+    let sum: usize = reachable_numbers2(input).sum();
+    println!("Part 2: {sum}");
 }
 
 #[cfg(test)]
