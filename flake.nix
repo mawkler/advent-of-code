@@ -29,6 +29,15 @@
               rust-analyzer
             ];
             RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+            # rust-analyzer runs cargo through rustup's proxy (~/.cargo/bin/cargo) when it exists,
+            # pointed at rustc's sysroot, which has no cargo in nixpkgs. It keeps this value instead.
+            RUSTUP_TOOLCHAIN = pkgs.symlinkJoin {
+              name = "rust-toolchain";
+              paths = with pkgs; [
+                cargo
+                rustc
+              ];
+            };
           };
         }
       );
