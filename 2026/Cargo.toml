@@ -12,3 +12,4 @@ anyhow = "1.0.105"
 itertools = "0.15.0"
 nom = "8.0.0"
 strum = { version = "0.28.0", features = ["derive"] }
+aoc = { path = "../aoc" }
