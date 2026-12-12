@@ -38,6 +38,7 @@ impl<'a> From<&'a str> for Instructions<'a> {
 impl<'a> Instructions<'a> {
     pub fn find_coordinate(&self, location: &str) -> Coordinate {
         // Just pick the first one
+        dbg!(&location);
         match self.get(location).next().unwrap() {
             Instruction::Absolute(_, coordinate) => *coordinate,
             Instruction::Relative(_, vector, to_location) => {
@@ -90,9 +91,12 @@ fn main() {
     let input = include_str!("../../input/day7").trim_end();
 
     let instructions: Instructions = input.into();
-    let shovel = instructions.find_coordinate(SHOVEL);
+    // let shovel = instructions.find_coordinate(SHOVEL);
 
-    println!("Part 1: {shovel}");
+    // println!("Part 1: {shovel}");
+
+    let x = instructions.find_coordinate("X");
+    dbg!(&x);
 }
 
 #[cfg(test)]
